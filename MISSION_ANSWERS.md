@@ -288,3 +288,10 @@ Chạy kiểm tra đầy đủ (có Docker, trên môi trường Linux/POSIX v�
   🎉 PASS 12/12 — PRODUCTION READY! Deploy nào!
 ================================================================
 ```
+
+---
+
+## AI Log
+
+- **Mục đích sử dụng:** Hỏi giải thích khái niệm, rà soát các yêu cầu theo `RUBRIC.md` / `SUBMISSION.md`, chẩn đoán lỗi `ModuleNotFoundError: No module named 'uvicorn'` trong `06-lab-complete/benchmark-observability/production/Dockerfile` (thiếu `ENV PYTHONUSERBASE=/home/agent/.local` khi `useradd -d /app`), và hỗ trợ tự động hóa lệnh chạy CP8 (Locust headless, kiểm tra Prometheus alerts, trích xuất `trace_id` từ log).
+- **Tự kiểm tra & xác minh:** Toàn bộ số đo (kích thước Docker image, output `curl`, kết quả `check_production_ready.py` PASS 12/12, JSON load test/eval trong `reports/`, CSV Locust `scale_1`/`scale_3` trong `benchmark-results/`, thời gian alert firing và 7 ảnh chụp trong `screenshots/`) đều được chạy và đo trực tiếp trên máy thật, đối chiếu khớp 100% giữa báo cáo và file bằng chứng.
